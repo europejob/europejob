@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1e3a8a">
+  <meta name="referrer" content="no-referrer">
+  <title>Europe Job - Official European Job Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Inter', 'sans-serif'] }
+          }
+        }
+      };
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #059669;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #f8fafc;
+      color: #1e293b;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    h1, h2, h3, h4, p, ul, ol, fieldset { margin: 0; padding: 0; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    button { cursor: pointer; border: 0; background: none; padding: 0; -webkit-tap-highlight-color: transparent; }
+    button:disabled { cursor: default; }
+    a { color: inherit; }
+    svg { display: block; }
+    button, a, input, select, textarea { outline-offset: 3px; }
+    :focus-visible { outline: 3px solid #93c5fd; }
+    [hidden] { display: none !important; }
+    ::selection { background: #bfdbfe; color: #1e3a8a; }
+    .svg-library { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .shell { width: calc(100% - 48px); max-width: 1184px; margin-inline: auto; }
+    .flag {
+      font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+      font-weight: 400;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .ui-icon { width: 18px; height: 18px; flex-shrink: 0; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      flex-shrink: 0;
+      height: 64px;
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, .055);
+    }
+    .header-inner { display: flex; height: 100%; align-items: center; justify-content: space-between; }
+    #brandLogoBtn { display: inline-flex; align-items: center; gap: 11px; border-radius: 12px; }
+    .brand-emblem {
+      display: grid;
+      place-items: center;
+      width: 41px;
+      height: 41px;
+      border-radius: 12px;
+      background: #1e3a8a;
+      box-shadow: 0 3px 6px rgba(30, 58, 138, .15);
+      transition: transform .2s ease;
+    }
+    #brandLogoBtn:hover .brand-emblem { transform: translateY(-1px); }
+    .brand-emblem svg { width: 39px; height: 39px; }
+    .brand-text { color: #172554; font-size: 23px; font-weight: 800; letter-spacing: -.9px; line-height: 1; }
+    .brand-text span { color: #2563eb; }
+    #contactSupportBtn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 82px;
+      color: #2563eb;
+      border-radius: 9px;
+    }
+    .support-label { font-size: 10px; font-weight: 700; line-height: 12px; }
+    .support-envelope {
+      width: 39px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: #eff6ff;
+      color: #2563eb;
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .support-envelope svg { width: 21px; height: 21px; }
+    #contactSupportBtn:hover .support-envelope { background: #dbeafe; color: #1d4ed8; transform: translateY(-1px); }
+
+    main.portal-main { flex: 1 0 auto; padding-top: 28px; padding-bottom: 44px; }
+    .hero-panel {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      max-width: 672px;
+      min-height: 156px;
+      margin: 0 auto;
+      padding: 30px 16px;
+      border-radius: 16px;
+      overflow: hidden;
+      color: white;
+      text-align: center;
+      background: linear-gradient(105deg, #1e3a8a 0%, #1e40af 50%, #312e81 100%);
+      box-shadow: 0 9px 22px -11px rgba(30, 58, 138, .45), 0 2px 5px rgba(30, 58, 138, .09);
+    }
+    .hero-panel::before {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      content: "";
+      background: radial-gradient(ellipse at 48% 110%, rgba(59, 130, 246, .32), transparent 66%);
+    }
+    .hero-art { position: absolute; inset: auto 0 0; width: 100%; height: auto; pointer-events: none; z-index: -1; }
+    .opportunity-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      max-width: 100%;
+      padding: 7px 14px;
+      border: 1px solid rgba(255, 255, 255, .23);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .115);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 17px;
+      letter-spacing: -.08px;
+      backdrop-filter: blur(3px);
+    }
+    .opportunity-badge .flag { font-size: 17px; }
+    .hero-panel h1 {
+      margin-top: 13px;
+      font-size: clamp(26px, 4.65vw, 33px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -1.22px;
+      text-shadow: 0 2px 3px rgba(15, 23, 42, .12);
+    }
+    .hero-panel h1 em { color: #fcd34d; font-style: normal; }
+    .hero-ending { white-space: nowrap; }
+
+    .country-selector { position: relative; z-index: 25; max-width: 448px; margin: 20px auto 0; }
+    #countryDropdownBtn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 54px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 2px solid #2563eb;
+      background: white;
+      color: #1e293b;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, .08);
+      transition: box-shadow .2s, border-color .2s;
+      text-align: left;
+    }
+    #countryDropdownBtn:hover, #countryDropdownBtn[aria-expanded="true"] {
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, .09), 0 4px 10px rgba(37, 99, 235, .08);
+    }
+    #countryDropdownBtn:focus-visible { outline: 3px solid #bfdbfe; }
+    #countryButtonIcon { display: flex; align-items: center; justify-content: center; color: #2563eb; width: 23px; font-size: 21px; flex-shrink: 0; }
+    #countryButtonLabel { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: -.22px; }
+    .dropdown-chevron { color: #2563eb; transition: transform .25s ease; width: 19px; height: 19px; }
+    #countryDropdownBtn[aria-expanded="true"] .dropdown-chevron { transform: rotate(180deg); }
+    #countryMenu {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 9px);
+      z-index: 30;
+      max-height: 386px;
+      max-height: min(386px, 58dvh);
+      border: 1px solid #dbe4ef;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 18px 42px -8px rgba(15, 23, 42, .18), 0 5px 12px rgba(15, 23, 42, .06);
+      transform-origin: top;
+      animation: menuIn .17s ease-out;
+    }
+    .country-list {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+      scroll-padding-top: 38px;
+    }
+    .country-list::-webkit-scrollbar, .modal-scroll::-webkit-scrollbar { width: 6px; }
+    .country-list::-webkit-scrollbar-thumb, .modal-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9px; }
+    .country-group-heading {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      padding: 10px 16px 9px;
+      background: #f1f5f9;
+      color: #64748b;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      font-weight: 700;
+      text-align: left;
+    }
+    button.country-option {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 15px;
+      background: #fff;
+      text-align: left;
+      color: #1e293b;
+      transition: background .15s;
+      font-size: 13.5px;
+      line-height: 1.35;
+      font-weight: 500;
+    }
+    button.country-option + button.country-option { border-top: 1px solid #f1f5f9; }
+    button.country-option:hover, button.country-option:focus-visible, button.country-option[aria-selected="true"] {
+      background: #eff6ff;
+      color: #1d4ed8;
+      outline: none;
+    }
+    button.country-option:focus-visible { box-shadow: inset 3px 0 0 #2563eb; }
+    .country-option .flag { width: 25px; font-size: 20px; text-align: center; }
+    .country-option-name { flex: 1; min-width: 0; }
+    .country-tag {
+      flex-shrink: 0;
+      border-radius: 6px;
+      font-size: 10px;
+      line-height: 1.4;
+      font-weight: 600;
+      padding: 4px 8px;
+      color: #2563eb;
+      background: #eff6ff;
+    }
+    .country-tag.non-schengen { background: #f5f3ff; color: #7c3aed; }
+    .country-tag.all { color: white; background: #2563eb; padding-inline: 10px; }
+    button.country-option.all-option { min-height: 55px; color: #1d4ed8; font-weight: 600; font-size: 13px; }
+    .country-option[aria-selected="true"] .country-tag:not(.all) { background: white; }
+
+    #homeView { margin-top: 28px; }
+    #jobsGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    @media (min-width: 768px) { #jobsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { #jobsGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .job-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      background: white;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, .04), 0 1px 2px rgba(15, 23, 42, .02);
+      transition: transform .2s ease, border-color .2s, box-shadow .2s;
+      cursor: pointer;
+      container-type: inline-size;
+    }
+    @media (hover: hover) {
+      .job-card:hover {
+        transform: translateY(-3px);
+        border-color: #bfd3fa;
+        box-shadow: 0 10px 25px -9px rgba(30, 64, 175, .14), 0 3px 7px rgba(15, 23, 42, .04);
+      }
+    }
+    .job-card:focus-within { border-color: #bfdbfe; }
+    .job-heading { display: flex; flex: 1 0 auto; align-items: center; gap: 12px; min-height: 48px; }
+    .job-art {
+      display: grid;
+      place-items: center;
+      flex: 0 0 48px;
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: #eaf2ff;
+    }
+    .job-art svg { width: 39px; height: 39px; overflow: visible; }
+    .art-tractor, .art-plant, .art-barn, .art-basket { background: #e8f8ef; }
+    .art-fruit, .art-coffee, .art-car { background: #fff0eb; }
+    .art-carrot, .art-wheat, .art-bread, .art-box, .art-boxes, .art-helmet { background: #fff5df; }
+    .art-shirt, .art-tools, .art-cloche, .art-clipboard { background: #f0edff; }
+    .art-clean, .art-fish, .art-truck { background: #e5f6ff; }
+    .art-chef, .art-bed { background: #eaf1ff; }
+    .job-copy { flex: 1; min-width: 0; }
+    .job-copy h3 { font-size: 17px; letter-spacing: -.42px; font-weight: 700; line-height: 1.3; color: #0f172a; }
+    .job-title-btn { display: block; text-align: left; font: inherit; letter-spacing: inherit; line-height: inherit; border-radius: 4px; transition: color .15s; }
+    .job-title-btn:hover { color: #1d4ed8; }
+    .order-badge {
+      order: 3;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 29px;
+      min-height: 23px;
+      padding: 3px 7px;
+      border-radius: 7px;
+      background: #f1f5f9;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: -.2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .job-country {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 4px;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    .job-country .flag { font-size: 15px; }
+    .pay-and-apply { display: flex; align-items: center; justify-content: space-between; gap: 9px; margin-top: 15px; }
+    .job-salary { display: flex; gap: 5px; align-items: baseline; white-space: nowrap; }
+    .job-salary strong { color: #059669; font-size: 21px; line-height: 1.25; font-weight: 700; letter-spacing: -.75px; font-variant-numeric: tabular-nums; }
+    .job-salary span { color: #64748b; font-size: 12px; font-weight: 500; letter-spacing: -.1px; }
+    button.primary-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 9px;
+      padding: 10px 16px;
+      min-height: 38px;
+      color: #fff;
+      background: #2563eb;
+      box-shadow: 0 2px 4px rgba(37, 99, 235, .16);
+      font-size: 13px;
+      line-height: 1.35;
+      white-space: nowrap;
+      font-weight: 600;
+      transition: background .2s, transform .2s, box-shadow .2s;
+    }
+    button.primary-action:hover:not(:disabled) { background: #1d4ed8; box-shadow: 0 4px 8px rgba(37, 99, 235, .21); }
+    button.primary-action:active:not(:disabled) { transform: scale(.98); }
+    .primary-action .ui-icon { width: 15px; height: 15px; transition: transform .2s; }
+    button.primary-action:hover:not(:disabled) .ui-icon { transform: translateX(2px); }
+    button.primary-action.applied { background: #059669; color: #fff; box-shadow: none; }
+    button.large-action { width: 100%; padding: 13px 18px; font-size: 15px; min-height: 48px; border-radius: 11px; }
+    button.large-action .ui-icon { width: 18px; height: 18px; }
+    .benefit-tags { display: grid; grid-template-columns: 1.055fr 1fr; gap: 7px; }
+    .job-card .benefit-tags { margin-top: 14px; }
+    .benefit-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-width: 0;
+      min-height: 28px;
+      padding: 6px 5px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+      text-align: center;
+      letter-spacing: -.15px;
+    }
+    .benefit-tag i { flex-shrink: 0; font-size: 11px; }
+    .benefit-tag.experience-tag { color: #047857; background: #ecfdf5; }
+    .experience-tag i { color: #10b981; }
+    .benefit-tag.visa-tag { color: #a6530b; background: #fffbeb; }
+    .visa-tag i { color: #d97706; }
+    button.job-type-btn {
+      width: 100%;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      color: #4338ca;
+      background: #eef2ff;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -.1px;
+      transition: background .18s, color .18s;
+    }
+    button.job-type-btn:hover { color: #3730a3; background: #e0e7ff; }
+    .job-type-btn .ui-icon { width: 17px; height: 17px; }
+    @container (max-width: 321px) {
+      .job-heading { gap: 10px; min-height: 44px; }
+      .job-art { width: 44px; height: 44px; flex-basis: 44px; }
+      .job-art svg { width: 36px; height: 36px; }
+      .job-copy h3 { font-size: 16px; }
+      .benefit-tag { font-size: 10px; gap: 4px; padding-inline: 3px; }
+      .benefit-tag i { font-size: 10px; }
+      .benefit-tags { gap: 5px; }
+      .job-salary strong { font-size: 20px; }
+      button.primary-action { padding-inline: 13px; }
+    }
+    @container (max-width: 284px) {
+      .job-heading { gap: 8px; }
+      .job-copy h3 { font-size: 15px; }
+      .job-art { width: 40px; height: 40px; flex-basis: 40px; border-radius: 11px; }
+      .job-art svg { width: 33px; height: 33px; }
+      .order-badge { padding-inline: 5px; font-size: 10px; }
+      .job-salary { gap: 3px; }
+      .job-salary strong { font-size: 18px; }
+      .job-salary span { font-size: 10.5px; }
+      button.primary-action { font-size: 12px; padding-inline: 11px; gap: 6px; }
+      .benefit-tag { font-size: 9.5px; }
+      .benefit-tag i { font-size: 9px; }
+    }
+
+    #jobDetailsView { max-width: 800px; margin-inline: auto; }
+    #backToJobsBtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #2563eb;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      padding: 3px 0;
+      border-radius: 5px;
+    }
+    #backToJobsBtn:hover { color: #1e40af; }
+    #backToJobsBtn .ui-icon { transform: rotate(180deg); }
+    .detail-banner {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 28px 30px;
+      border-radius: 18px;
+      background: linear-gradient(115deg, #1e3a8a, #1e40af 58%, #312e81);
+      color: white;
+      box-shadow: 0 5px 16px rgba(30, 58, 138, .12);
+    }
+    .detail-banner::after {
+      position: absolute;
+      width: 270px;
+      height: 270px;
+      top: -115px;
+      right: -45px;
+      border: 35px solid rgba(255, 255, 255, .05);
+      border-radius: 50%;
+      box-shadow: 0 0 0 40px rgba(255, 255, 255, .025), 0 0 0 80px rgba(255, 255, 255, .02);
+      z-index: -1;
+      content: "";
+    }
+    .detail-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .detail-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(255, 255, 255, .16);
+    }
+    .detail-pill.visa { color: #a7f3d0; background: rgba(5, 150, 105, .23); border-color: rgba(110, 231, 183, .22); }
+    #detailJobTitle { font-size: clamp(23px, 4.2vw, 32px); line-height: 1.25; font-weight: 800; margin-top: 15px; letter-spacing: -.9px; }
+    .detail-subtitle { font-size: 14px; color: #dbeafe; margin-top: 7px; font-weight: 500; }
+    .detail-summaries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+    .summary-box, .detail-info {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 15px;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, .035);
+    }
+    .summary-box { display: flex; align-items: center; gap: 14px; padding: 20px 22px; }
+    .summary-icon { display: grid; place-items: center; flex: 0 0 45px; height: 45px; border-radius: 12px; color: #2563eb; background: #eff6ff; font-size: 19px; }
+    .summary-icon.salary-icon { color: #059669; background: #ecfdf5; }
+    .summary-box h3 { font-size: 12.5px; color: #64748b; font-weight: 500; line-height: 1.4; }
+    .summary-value { font-size: 22px; font-weight: 700; letter-spacing: -.5px; color: #1d4ed8; margin-top: 3px; line-height: 1.3; }
+    .summary-value.salary-value { color: #059669; }
+    .summary-value small { font-size: 12px; font-weight: 500; color: #64748b; letter-spacing: 0; }
+    .detail-info { margin-top: 18px; padding: 24px 26px; }
+    .detail-info h2 { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; color: #0f172a; letter-spacing: -.4px; }
+    .detail-info h2 i { color: #2563eb; }
+    .detail-list { list-style: none; margin-top: 14px; }
+    .detail-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.65;
+      padding: 10px 0;
+    }
+    .detail-list li + li { border-top: 1px solid #f1f5f9; }
+    .detail-list strong { color: #1e293b; font-weight: 600; }
+    .detail-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #d1fae5;
+      color: #059669;
+      font-weight: 800;
+      font-size: 12px;
+      margin-top: 3px;
+    }
+    #detailApplyAction { margin-top: 19px; min-height: 52px; font-size: 16px; }
+
+    .site-footer { flex-shrink: 0; padding: 25px 16px; background: #0f172a; color: #fcd34d; text-align: center; font-size: 14px; font-weight: 600; line-height: 1.7; }
+
+    html.modal-open { overflow: hidden; }
+    dialog.portal-modal {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      padding: 0;
+      border: none;
+      width: min(464px, calc(100vw - 32px));
+      max-width: none;
+      max-height: none;
+      background: transparent;
+      color: #1e293b;
+      overflow: visible;
+    }
+    dialog.portal-modal:not([open]) { display: none; }
+    dialog.portal-modal::backdrop { background: rgba(15, 23, 42, .51); backdrop-filter: blur(4px); }
+    #applyModal { width: min(510px, calc(100vw - 32px)); }
+    #countrySelectModal { width: min(466px, calc(100vw - 32px)); }
+    .modal-panel {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-height: calc(100vh - 36px);
+      max-height: calc(100dvh - 36px);
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 22px 75px rgba(15, 23, 42, .24);
+    }
+    dialog[open] .modal-panel { animation: modalIn .22s cubic-bezier(.2, .9, .3, 1); }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 22px 24px 18px;
+      border-bottom: 1px solid #e2e8f0;
+      flex-shrink: 0;
+    }
+    .modal-title { font-size: 20px; color: #0f172a; font-weight: 700; line-height: 1.3; letter-spacing: -.55px; }
+    .modal-subtitle { color: #64748b; font-size: 13px; font-weight: 500; line-height: 1.5; margin-top: 5px; }
+    .modal-eyebrow { font-size: 10.5px; text-transform: uppercase; color: #2563eb; font-weight: 700; letter-spacing: .9px; margin-bottom: 5px; }
+    button.close-modal {
+      display: grid;
+      place-items: center;
+      flex: 0 0 32px;
+      height: 32px;
+      border-radius: 9px;
+      color: #64748b;
+      background: #f1f5f9;
+      transition: background .2s, color .2s;
+    }
+    button.close-modal:hover { color: #0f172a; background: #e2e8f0; }
+    .close-modal svg { width: 18px; height: 18px; }
+    .modal-scroll {
+      min-height: 0;
+      padding: 21px 24px 24px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+    #applyCountryList { min-height: 0; max-height: min(540px, 65vh); max-height: min(540px, 65dvh); }
+    #applyCountryList .country-option { padding-inline: 23px; min-height: 49px; }
+    #applyCountryList .country-group-heading { padding-inline: 23px; }
+    #applySubtitle { color: #047857; }
+    .portal-form { display: flex; flex-direction: column; gap: 15px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .field-label, .experience-question { display: block; color: #334155; font-size: 13px; font-weight: 600; line-height: 1.4; }
+    .required { color: #ef4444; }
+    .field-input {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      min-height: 43px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: #fff;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #0f172a;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .field-input::placeholder { color: #94a3b8; }
+    .field-input:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, .11); }
+    .field-input[aria-invalid="true"] { border-color: #f87171; box-shadow: 0 0 0 3px rgba(239, 68, 68, .08); }
+    select.field-input { cursor: pointer; }
+    textarea.field-input { min-height: 92px; resize: vertical; }
+    .form-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .experience-section { padding-top: 2px; }
+    .experience-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .experience-options { display: flex; flex-shrink: 0; gap: 7px; }
+    button.experience-choice {
+      min-width: 55px;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: white;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+      transition: background .16s, border-color .16s, color .16s;
+    }
+    button.experience-choice[aria-pressed="true"] { color: #1d4ed8; border-color: #3b82f6; background: #eff6ff; }
+    button.experience-choice:hover { border-color: #60a5fa; }
+    #experienceFields { margin-top: 11px; }
+    #experienceErrorMsg { color: #dc2626; font-size: 12px; font-weight: 500; margin-top: 6px; }
+    .privacy-note { display: flex; gap: 7px; align-items: flex-start; font-size: 11px; line-height: 1.55; color: #64748b; }
+    .privacy-note i { margin-top: 3px; flex-shrink: 0; color: #94a3b8; }
+    .type-intro { display: flex; align-items: center; gap: 13px; }
+    .type-country { display: inline-flex; align-items: center; gap: 5px; background: #eff6ff; color: #1d4ed8; font-size: 11px; line-height: 1.5; font-weight: 600; padding: 4px 9px; border-radius: 7px; }
+    #typeJobTitle { color: #0f172a; font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -.5px; margin-top: 7px; }
+    .type-category { padding: 15px 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 11px; margin-top: 19px; }
+    .type-category h3 { font-size: 11px; font-weight: 600; color: #64748b; margin-bottom: 4px; }
+    #typeCategoryText { color: #1e293b; font-size: 14px; font-weight: 600; line-height: 1.5; }
+    #typeDescription { margin-top: 15px; color: #475569; line-height: 1.7; font-size: 14px; }
+    #typeBenefits { margin-top: 17px; }
+    #typeApplyAction { margin-top: 21px; }
+    .support-email {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 14px;
+      border-radius: 11px;
+      color: #1d4ed8;
+      background: #eff6ff;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+    .support-email:hover { background: #dbeafe; }
+    .support-email svg { flex: 0 0 21px; height: 21px; }
+    .broker-notice { display: flex; align-items: flex-start; gap: 9px; background: #fffbeb; padding: 12px 14px; border-radius: 10px; color: #92400e; font-size: 12px; line-height: 1.6; margin: 12px 0 20px; }
+    .broker-notice i { color: #d97706; margin-top: 3px; font-size: 14px; }
+
+    #toast {
+      position: fixed;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      right: 24px;
+      z-index: 100;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: max-content;
+      max-width: min(400px, calc(100vw - 32px));
+      background: #059669;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 14px;
+      color: white;
+      padding: 16px 17px;
+      box-shadow: 0 13px 32px rgba(5, 150, 105, .24), 0 4px 10px rgba(15, 23, 42, .09);
+      animation: toastIn .25s ease-out;
+    }
+    .toast-check { display: grid; place-items: center; flex: 0 0 24px; height: 24px; border-radius: 50%; color: #059669; background: white; font-size: 15px; font-weight: 800; }
+    .toast-copy { flex: 1; min-width: 0; }
+    #toastTitle { display: block; margin-bottom: 3px; font-size: 14px; font-weight: 700; }
+    #toastMessage { font-size: 13px; line-height: 1.55; font-weight: 500; white-space: pre-line; overflow-wrap: anywhere; }
+    #dismissToast { color: white; opacity: .85; flex-shrink: 0; padding: 2px; }
+    #dismissToast:hover { opacity: 1; }
+    #dismissToast svg { width: 17px; height: 17px; }
+
+    @keyframes menuIn {
+      from { opacity: 0; transform: translateY(-5px) scaleY(.98); }
+      to { opacity: 1; transform: translateY(0) scaleY(1); }
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes toastIn {
+      from { transform: translateY(14px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 1100px) {
+      .shell { width: calc(100% - 40px); }
+      .job-card { padding: 16px; }
+    }
+    @media (max-width: 767px) {
+      .shell { width: calc(100% - 32px); }
+      main.portal-main { padding-top: 22px; padding-bottom: 30px; }
+      .hero-panel { min-height: 148px; }
+      .country-selector { margin-top: 17px; }
+      #homeView { margin-top: 23px; }
+      .job-card { padding: 17px; }
+      .detail-banner { padding: 24px; }
+      .detail-info { padding: 20px; }
+      .summary-box { padding: 17px; gap: 10px; }
+      .summary-icon { flex-basis: 38px; height: 38px; font-size: 16px; }
+    }
+    @media (max-width: 540px) {
+      .brand-emblem { width: 38px; height: 38px; border-radius: 11px; }
+      .brand-emblem svg { width: 36px; height: 36px; }
+      #brandLogoBtn { gap: 9px; }
+      .brand-text { font-size: 21px; }
+      main.portal-main { padding-top: 19px; }
+      .hero-panel { min-height: 157px; padding: 24px 10px; }
+      .opportunity-badge { font-size: clamp(9.5px, 2.68vw, 11.5px); gap: 5px; padding: 6px 10px; }
+      .opportunity-badge .flag { font-size: 15px; }
+      .hero-panel h1 { font-size: clamp(24px, 6.7vw, 29px); letter-spacing: -.9px; margin-top: 12px; }
+      .hero-ending { display: block; }
+      .hero-art { opacity: .87; }
+      #countryDropdownBtn { min-height: 51px; padding: 11px 15px; }
+      #countryButtonLabel { font-size: 14px; }
+      #countryButtonIcon svg { width: 21px; height: 21px; }
+      #homeView { margin-top: 21px; }
+      .country-option .flag { width: 22px; font-size: 18px; }
+      button.country-option { font-size: 13px; padding-inline: 12px; gap: 9px; }
+      button.country-option.all-option { font-size: 12px; }
+      .country-tag { padding: 3px 6px; font-size: 9.5px; }
+      .site-footer { font-size: 13px; padding-block: 22px; }
+      .detail-banner { padding: 21px 18px; }
+      .detail-pill { font-size: 11px; padding: 5px 8px; }
+      .detail-subtitle { font-size: 12.5px; }
+      .detail-summaries { gap: 10px; margin-top: 13px; }
+      .summary-box { display: block; padding: 15px 12px; }
+      .summary-icon { display: none; }
+      .summary-box h3 { font-size: 11px; }
+      .summary-value { font-size: 20px; margin-top: 6px; }
+      .summary-value small { font-size: 10.5px; }
+      .detail-info { padding: 18px 16px; margin-top: 13px; }
+      .detail-info h2 { font-size: 16px; gap: 8px; }
+      .detail-list li { font-size: 13px; gap: 9px; }
+      .modal-panel { border-radius: 17px; }
+      .modal-header { padding: 18px 18px 16px; }
+      .modal-scroll { padding: 18px; }
+      .modal-title { font-size: 18px; }
+      .modal-subtitle { font-size: 12px; }
+      .field-input { font-size: 16px; padding: 9px 11px; }
+      .field-input::placeholder { font-size: 13px; }
+      .form-pair { gap: 11px; }
+      .portal-form { gap: 13px; }
+      .field-label, .experience-question { font-size: 12.5px; }
+      button.experience-choice { min-width: 48px; padding-inline: 9px; }
+      .experience-options { gap: 5px; }
+      .experience-row { gap: 7px; }
+      #applyCountryList .country-option { padding-inline: 16px; }
+      #applyCountryList .country-group-heading { padding-inline: 16px; }
+      #typeBenefits .benefit-tag { font-size: 10px; }
+      #typeJobTitle { font-size: 18px; }
+      #toast { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); }
+    }
+    @media (max-width: 360px) {
+      .shell { width: calc(100% - 24px); }
+      .job-card { padding: 14px; }
+      .opportunity-badge { padding-inline: 7px; font-size: 9px; }
+      .hero-panel h1 { font-size: 23px; }
+      .brand-text { font-size: 19px; }
+      .country-tag { font-size: 9px; }
+      .detail-info h2 i { display: none; }
+      .summary-value { font-size: 17px; }
+      .summary-value small { font-size: 10px; }
+      .modal-header, .modal-scroll { padding-inline: 15px; }
+      .experience-row { align-items: flex-start; flex-direction: column; }
+      .support-email { font-size: 12px; }
+      #typeBenefits .benefit-tags { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased">
+
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="artBlue" x1="0" y1="0" x2=".8" y2="1">
+        <stop stop-color="#78baff"/><stop offset="1" stop-color="#2563df"/>
+      </linearGradient>
+      <linearGradient id="artGreen" x1="0" y1="0" x2=".7" y2="1">
+        <stop stop-color="#8ad94b"/><stop offset="1" stop-color="#0d9e61"/>
+      </linearGradient>
+      <linearGradient id="artGold" x1="0" y1="0" x2=".6" y2="1">
+        <stop stop-color="#ffdf65"/><stop offset="1" stop-color="#ed8c1a"/>
+      </linearGradient>
+      <linearGradient id="artRed" x1="0" y1="0" x2=".8" y2="1">
+        <stop stop-color="#ff8b72"/><stop offset="1" stop-color="#e5414d"/>
+      </linearGradient>
+      <linearGradient id="artPurple" x1="0" y1="0" x2=".75" y2="1">
+        <stop stop-color="#a69af8"/><stop offset="1" stop-color="#6551cc"/>
+      </linearGradient>
+      <linearGradient id="artMetal" x1="0" y1="0" x2=".85" y2="1">
+        <stop stop-color="#e1edf7"/><stop offset="1" stop-color="#8296b6"/>
+      </linearGradient>
+      <linearGradient id="artWhite" x1="0" y1="0" x2=".5" y2="1">
+        <stop stop-color="#fff"/><stop offset="1" stop-color="#dbeafe"/>
+      </linearGradient>
+      <linearGradient id="artAqua" x1="0" y1="0" x2=".8" y2="1">
+        <stop stop-color="#5de2e6"/><stop offset="1" stop-color="#0891b2"/>
+      </linearGradient>
+      <g id="wheel">
+        <circle r="9" fill="#273750"/>
+        <circle r="5.8" fill="#52627b"/>
+        <circle r="3.7" fill="#fbbd3d"/>
+        <circle r="1.45" fill="#fff1be"/>
+      </g>
+      <g id="artwork-tractor">
+        <path d="M33 21V11h3v10" fill="#344761"/>
+        <rect x="32" y="9" width="5" height="3" rx="1" fill="#64748b"/>
+        <path d="M8 24 10 8h15l4 16Z" fill="#16865a"/>
+        <path d="m13 11-2 11h12l-2-11Z" fill="#a2e4ff"/>
+        <path d="m14 12-2 9h3l4-9Z" fill="white" opacity=".6"/>
+        <rect x="7" y="6" width="20" height="5" rx="2.5" fill="url(#artGreen)"/>
+        <path d="M6 22h32a5 5 0 0 1 5 5v7H6Z" fill="url(#artGreen)"/>
+        <path d="M27 25h11" stroke="#fbe15b" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="38" y="28" width="6" height="4" rx="1.5" fill="#1c6c57"/>
+        <path d="M3 29c2-13 19-13 22 0" stroke="#11764e" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <use href="#wheel" transform="translate(14 33) scale(1.1)"/>
+        <use href="#wheel" transform="translate(36 35) scale(.76)"/>
+      </g>
+      <g id="artwork-fruit">
+        <path d="M13 17q-1-8-7-8 6-2 10 4M27 13q1-8 9-7-2 7-9 7" fill="#20965b"/>
+        <path d="M22 12q-6-2-4-7 7 0 8 7" fill="#5dbd5d"/>
+        <circle cx="14" cy="20" r="9" fill="url(#artRed)"/>
+        <circle cx="26" cy="16" r="8" fill="#f6b638"/>
+        <circle cx="35" cy="21" r="8" fill="url(#artGreen)"/>
+        <circle cx="23" cy="24" r="9" fill="url(#artRed)"/>
+        <path d="M10 17q1-3 4-3M20 22q1-3 4-3" stroke="#ffcac2" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M5 23h38l-3 17H8Z" fill="#b96b2d"/>
+        <rect x="4" y="23" width="40" height="7" rx="2" fill="#efb25a"/>
+        <rect x="6" y="32" width="36" height="7" rx="2" fill="#e99a43"/>
+        <path d="M11 25v12M37 25v12" stroke="#bd722f" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M16 26h12" stroke="#ffda88" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g id="artwork-carrot">
+        <path d="M26 16C19 8 23 3 26 3c4 0 5 7 5 10 2-9 8-12 11-8 2 3-2 8-7 11 8-3 12 1 10 4-2 5-12 3-16 1Z" fill="url(#artGreen)"/>
+        <path d="M8 42c-2 1-4-1-3-3C9 28 17 14 23 12c7-3 16 6 13 13C33 31 20 38 8 42Z" fill="url(#artGold)"/>
+        <path d="M7 40c12-7 23-15 27-22 7 13-18 22-27 24Z" fill="#ea7617"/>
+        <path d="m17 19 6 5m-12 4 5 4m9-17 5 4" stroke="#e67917" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M15 24q4-8 9-9" fill="none" stroke="#ffe49b" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <g id="artwork-plant">
+        <path d="M24 29V14m0 8-9-8m9 6 9-9" stroke="#18865c" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        <path d="M23 21C9 22 5 15 6 7c10 0 18 3 17 14Z" fill="url(#artGreen)"/>
+        <path d="M25 17C24 7 32 3 41 4c0 10-5 15-16 13Z" fill="url(#artGreen)"/>
+        <path d="M12 12q5 2 8 6m8-4 7-6" fill="none" stroke="#a5e67a" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M12 27h24l-3 13q-.5 3-4 3H19q-3.5 0-4-3Z" fill="url(#artRed)"/>
+        <path d="M29 31h5l-3 10H19q9-1 10-10Z" fill="#d8513f" opacity=".55"/>
+        <rect x="10" y="24" width="28" height="7" rx="2.5" fill="#f78b54"/>
+        <path d="M14 26.5h12" stroke="#ffc39b" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g id="artwork-barn">
+        <path d="M6 21 24 8l18 13v19H6Z" fill="url(#artRed)"/>
+        <path d="m3 23 6-11L24 5l15 7 6 11-4 2-5-10-12-6-12 6-5 10Z" fill="#34496b"/>
+        <rect x="15" y="22" width="18" height="18" rx="1" fill="#b83044"/>
+        <path d="M15 40V22h18v18m-18-18 18 18m0-18L15 40" fill="none" stroke="#ffefd7" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="20" y="13" width="8" height="6" rx="1" fill="#ffe9a2"/>
+        <path d="M24 13v6" stroke="#ac3541" stroke-width="1.7"/>
+        <rect x="3" y="39" width="42" height="3" rx="1.5" fill="#55ae5c"/>
+      </g>
+      <g id="grain">
+        <path d="M0 0q-8-1-8-9Q1-8 0 0Z" fill="url(#artGold)"/>
+        <path d="M1 0Q9-1 9-9 0-8 1 0Z" fill="#e99a1b"/>
+      </g>
+      <g id="artwork-wheat">
+        <g transform="rotate(31 24 24)">
+          <path d="M24 43V10" stroke="#ce8d1b" stroke-width="3" stroke-linecap="round"/>
+          <use href="#grain" x="24" y="16"/>
+          <use href="#grain" x="24" y="24"/>
+          <use href="#grain" x="24" y="32"/>
+          <path d="M24 11q-6-5 0-12 6 7 0 12Z" fill="#f8bd33"/>
+          <path d="M22 40q-9-1-11-12 10 1 11 12Z" fill="#73b84c"/>
+          <path d="M26 39q3-9 11-11 0 8-11 11Z" fill="#429d4c"/>
+        </g>
+      </g>
+      <g id="artwork-bed">
+        <rect x="7" y="8" width="34" height="22" rx="5" fill="url(#artPurple)"/>
+        <rect x="10" y="14" width="13" height="10" rx="3" fill="white"/>
+        <rect x="25" y="14" width="13" height="10" rx="3" fill="white"/>
+        <path d="M8 20h32l5 12H3Z" fill="url(#artBlue)"/>
+        <path d="M9 20h30l2 5H7Z" fill="#a0d6ff"/>
+        <rect x="4" y="30" width="40" height="8" rx="3" fill="#3858b4"/>
+        <rect x="7" y="36" width="4" height="6" rx="1.5" fill="#344568"/>
+        <rect x="37" y="36" width="4" height="6" rx="1.5" fill="#344568"/>
+        <path d="M8 32h31" stroke="#6e98f5" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g id="artwork-chef">
+        <path d="M12 29A10 10 0 1 1 14 9a11 11 0 0 1 20 0 10 10 0 1 1 2 20v7H12Z" fill="url(#artWhite)" stroke="#9db1d8" stroke-width="1.6"/>
+        <path d="M14 28q-6-1-7-6m28 6q6-1 6-6M20 32V22m8 10V22" fill="none" stroke="#b5c9e7" stroke-width="2.1" stroke-linecap="round"/>
+        <rect x="11" y="32" width="26" height="8" rx="2.5" fill="url(#artRed)"/>
+        <path d="M15 34.5h12" stroke="#ffa396" stroke-width="2" stroke-linecap="round"/>
+        <path d="M18 11q3-5 8-4" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g id="artwork-cloche">
+        <rect x="21" y="9" width="6" height="7" rx="2.5" fill="#687e9e"/>
+        <circle cx="24" cy="9" r="3.5" fill="url(#artGold)"/>
+        <path d="M5 32a19 19 0 0 1 38 0Z" fill="url(#artMetal)"/>
+        <path d="M11 28q2-10 11-12" stroke="white" stroke-width="3" opacity=".8" stroke-linecap="round" fill="none"/>
+        <path d="M5 30h38v4H5Z" fill="#8299bb"/>
+        <rect x="2" y="33" width="44" height="4.5" rx="2.25" fill="url(#artPurple)"/>
+        <path d="M10 37h28l-4 4H14Z" fill="#5b50a7"/>
+        <path d="m39 4 1.5 4.5L45 10l-4.5 1.5L39 16l-1.5-4.5L33 10l4.5-1.5Z" fill="#f6b639"/>
+      </g>
+      <g id="artwork-coffee">
+        <path d="M18 13c-5-6 5-6 0-11m9 11c-5-6 5-6 0-11" stroke="#aa92a2" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <ellipse cx="23" cy="40" rx="20" ry="4" fill="#e1a68a"/>
+        <path d="M34 19h5c10 0 8 14-5 14" fill="none" stroke="#e8754d" stroke-width="4.5"/>
+        <path d="M6 18h30v9q0 12-15 12T6 27Z" fill="url(#artRed)"/>
+        <ellipse cx="21" cy="18" rx="15" ry="5.5" fill="#fff4e6"/>
+        <ellipse cx="21" cy="18.5" rx="12" ry="3.5" fill="#8d4c32"/>
+        <path d="M17 18q5-4 10 0-3 3-10 0" fill="#ffd3a1"/>
+        <path d="M10 25q0 6 5 8" fill="none" stroke="#ffb7a0" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <g id="artwork-bread">
+        <g transform="rotate(-30 24 24)">
+          <rect x="2" y="12" width="44" height="25" rx="12.5" fill="#d27b23"/>
+          <rect x="2" y="9" width="44" height="25" rx="12.5" fill="url(#artGold)"/>
+          <path d="M9 16q4-4 10-4m5 0h6" stroke="#ffe6a5" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+          <path d="m13 11 5 12m4-13 5 12m4-10 5 11" fill="none" stroke="#e28c24" stroke-width="4" stroke-linecap="round"/>
+          <path d="m13 11 4 9m5-10 4 9m5-7 4 8" fill="none" stroke="#fff0c0" stroke-width="2.7" stroke-linecap="round"/>
+        </g>
+      </g>
+      <g id="artwork-clean">
+        <path d="M11 5h20q5 0 6 6H25v6h-9v-7h-5Z" fill="#2563c5"/>
+        <path d="M29 11q-1 5 5 8" stroke="#425879" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        <rect x="13" y="14" width="14" height="6" rx="2" fill="#3a92e0"/>
+        <path d="M14 19h13l4 9v12q0 3-3 3H10q-3 0-3-3V28Z" fill="url(#artAqua)"/>
+        <path d="M11 29h16v10H11Z" fill="#e4ffff" opacity=".9"/>
+        <path d="M19 30q-6 5 0 8 6-3 0-8Z" fill="#1ca2c7"/>
+        <path d="M13 24h7" stroke="#9ef4f4" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="26" y="33" width="19" height="10" rx="3" fill="#e09d25"/>
+        <rect x="26" y="31" width="19" height="8" rx="3" fill="#ffcf55"/>
+        <circle cx="31" cy="35" r="1.5" fill="#e5a12a"/>
+        <circle cx="40" cy="34" r="1" fill="#e5a12a"/>
+        <path d="m40 13 1.5 4.5L46 19l-4.5 1.5L40 25l-1.5-4.5L34 19l4.5-1.5Z" fill="#eeb52d"/>
+      </g>
+      <g id="artwork-warehouse">
+        <path d="M5 19 24 6l19 13v22H5Z" fill="url(#artBlue)"/>
+        <path d="m3 19 21-14 21 14" stroke="#304985" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <rect x="11" y="21" width="26" height="20" rx="1" fill="#314568"/>
+        <path d="M13 24h22m-22 4h22m-22 4h22" stroke="#a9c9ec" stroke-width="2.5"/>
+        <rect x="3" y="30" width="13" height="12" rx="1.5" fill="#db8b32"/>
+        <rect x="4" y="30" width="11" height="9" rx="1" fill="#f6bb5e"/>
+        <path d="M9.5 30v4" stroke="#fff1b6" stroke-width="3"/>
+        <rect x="21" y="13" width="6" height="4" rx="1" fill="#fce8a9"/>
+      </g>
+      <g id="artwork-box">
+        <path d="m4 13 20-10 20 10-20 11Z" fill="#ffd687"/>
+        <path d="M4 13 24 24v21L4 34Z" fill="#eeb055"/>
+        <path d="m24 24 20-11v21L24 45Z" fill="#ca7c2e"/>
+        <path d="m13 8 20 11v8l5-3v-8L18 5.5Z" fill="#fff0b7"/>
+        <path d="m4 13 20 11 20-11" stroke="#edac4e" stroke-width="1" fill="none"/>
+        <path d="m8 25 10 5v7L8 32Z" fill="#fff7e1"/>
+        <path d="m10 28 5 2.5m-5 .5 3 1.5" stroke="#b28754" stroke-width="1.1" stroke-linecap="round"/>
+      </g>
+      <g id="artwork-boxes">
+        <use href="#artwork-box" transform="translate(10 -1) scale(.65)"/>
+        <use href="#artwork-box" transform="translate(20 19) scale(.57)"/>
+        <use href="#artwork-box" transform="translate(1 17) scale(.62)"/>
+      </g>
+      <g id="artwork-truck">
+        <rect x="4" y="10" width="25" height="24" rx="3" fill="url(#artGold)"/>
+        <rect x="7" y="13" width="18" height="3" rx="1.5" fill="#ffe8a4"/>
+        <path d="M29 17h9l7 9v9H29Z" fill="url(#artBlue)"/>
+        <path d="M32 20h5l5 6H32Z" fill="#c0efff"/>
+        <path d="M4 32h41v4H4Z" fill="#344968"/>
+        <path d="M3 23h12m-10 5h7" stroke="#b87018" stroke-width="2" stroke-linecap="round"/>
+        <use href="#wheel" transform="translate(13 36) scale(.68)"/>
+        <use href="#wheel" transform="translate(36 36) scale(.68)"/>
+        <rect x="41" y="28" width="4" height="3" rx="1" fill="#fde68a"/>
+      </g>
+      <g id="artwork-clipboard">
+        <rect x="8" y="6" width="32" height="38" rx="5" fill="url(#artPurple)"/>
+        <rect x="12" y="10" width="24" height="30" rx="2.5" fill="#fff"/>
+        <rect x="17" y="4" width="14" height="9" rx="3" fill="#4d5d90"/>
+        <circle cx="24" cy="7" r="1.8" fill="#dedbff"/>
+        <path d="m15 19 2.5 2.5L21 17m-6 10 2.5 2.5L21 25m-6 10 2.5 2.5L21 33" stroke="#10af78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M25 20h7m-7 8h7m-7 8h5" stroke="#a5b4cf" stroke-width="2.3" stroke-linecap="round"/>
+      </g>
+      <g id="artwork-factory">
+        <path d="M7 26 9 5h8l2 21Z" fill="#647da5"/>
+        <path d="M9 6h8m-8 5h8" stroke="#ef7964" stroke-width="3"/>
+        <path d="M5 42V23l13-7v8l13-8v8l12-8v26Z" fill="url(#artBlue)"/>
+        <path d="M5 40h38v3H5Z" fill="#36518e"/>
+        <path d="M10 28h6v6h-6Zm11 0h6v6h-6Zm11 0h6v6h-6Z" fill="#ffe49c"/>
+        <path d="M10 37h28" stroke="#8cb6fc" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M21 8q2-3 6-2l3-2" fill="none" stroke="#a3b4cf" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g id="artwork-helmet">
+        <path d="M5 31V27a19 19 0 0 1 38 0v4Z" fill="url(#artGold)"/>
+        <path d="M21 7q3-2 6 0l2 22H19Z" fill="#ea8e17"/>
+        <path d="M22 7q2-1 4 0v18h-4Z" fill="#ffe174"/>
+        <path d="M12 16q-5 5-4 12m29-12q4 6 3 12" stroke="#ffe08b" stroke-width="2.7" fill="none" stroke-linecap="round"/>
+        <path d="M4 29h40q3 0 3 4t-3 4H4q-3 0-3-4t3-4Z" fill="#ea8b15"/>
+        <rect x="2" y="29" width="44" height="5" rx="2.5" fill="#ffc53a"/>
+        <path d="M8 37h32l-5 4H13Z" fill="#c97718"/>
+      </g>
+      <g id="artwork-tools">
+        <g transform="rotate(-43 24 24)">
+          <rect x="21" y="5" width="6" height="29" rx="2" fill="url(#artMetal)"/>
+          <path d="m21 9-1-5 4-3 4 3-1 5Z" fill="#71839e"/>
+          <rect x="18" y="24" width="12" height="21" rx="5" fill="url(#artRed)"/>
+          <path d="M22 29v10" stroke="#ffb6a4" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <path d="M39 5a10 10 0 0 0-13 13L7 34a6 6 0 0 0 8 9l17-20A10 10 0 0 0 44 10l-7 7-6-6Z" fill="url(#artMetal)" stroke="#7585a2" stroke-width="1"/>
+        <circle cx="11" cy="38" r="3" fill="#586887"/>
+        <path d="m17 31 11-11" stroke="#e5f1ff" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g id="artwork-shirt">
+        <path d="M17 5q7 6 14 0l12 7 3 10-10 4-2-5v21H14V21l-2 5-10-4 3-10Z" fill="url(#artPurple)"/>
+        <path d="M17 5q7 6 14 0-1 11-7 11T17 5Z" fill="#e3dcff"/>
+        <path d="M18 7q6 4 12 0-2 6-6 6t-6-6Z" fill="#514297"/>
+        <path d="M6 19 12 22m24 0 6-3M16 38h16" stroke="#b8b0ff" stroke-width="2" stroke-linecap="round"/>
+        <path d="M26 21h6v6l-3 2-3-2Z" fill="#b8adf7"/>
+      </g>
+      <g id="artwork-basket">
+        <path d="M12 25 8 8q-1-4 4-5 5 0 6 4l4 17Z" fill="url(#artGold)"/>
+        <path d="m10 10 6-2m-5 7 6-2" stroke="#c77820" stroke-width="2"/>
+        <path d="M24 24q-8-15 2-17l4 5q4-9 10-6 2 14-9 19Z" fill="url(#artGreen)"/>
+        <circle cx="33" cy="21" r="7" fill="url(#artRed)"/>
+        <path d="M5 22h38l-5 20H10Z" fill="url(#artBlue)"/>
+        <rect x="3" y="21" width="42" height="5" rx="2" fill="#315bbb"/>
+        <path d="m13 30 2 7m6-7v7m6-7v7m7-7-2 7" stroke="#b4d8ff" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g id="artwork-car">
+        <rect x="6" y="31" width="8" height="11" rx="3" fill="#293d58"/>
+        <rect x="34" y="31" width="8" height="11" rx="3" fill="#293d58"/>
+        <path d="m6 25 5-13q2-4 6-4h14q4 0 6 4l5 13Z" fill="url(#artRed)"/>
+        <path d="m11 23 4-11h18l4 11Z" fill="#9dd7f4"/>
+        <path d="M18 12h5l-5 11h-5Z" fill="#e0f5ff"/>
+        <path d="M7 22h34q4 0 4 5v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-8q0-5 4-5Z" fill="url(#artRed)"/>
+        <rect x="7" y="26" width="9" height="5" rx="2" fill="#fff5ce"/>
+        <rect x="32" y="26" width="9" height="5" rx="2" fill="#fff5ce"/>
+        <rect x="17" y="32" width="14" height="5" rx="2" fill="#394759"/>
+        <rect x="20" y="33" width="8" height="3" rx="1" fill="#fff"/>
+      </g>
+      <g id="artwork-fish">
+        <path d="M32 24 45 12v24Z" fill="#2272ba"/>
+        <path d="M15 16q7-12 16-8l-2 9M16 32q6 11 14 6l-2-7" fill="#49a4d7"/>
+        <path d="M2 24q12-23 35 0Q14 47 2 24Z" fill="url(#artAqua)"/>
+        <path d="M4 26q11 7 31-1-20 18-31 1Z" fill="#9ce5ec"/>
+        <circle cx="12" cy="21" r="3.7" fill="white"/>
+        <circle cx="12" cy="21" r="2" fill="#283c5d"/>
+        <path d="M19 17q-4 7 0 13" stroke="#087ca4" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M22 21q11 0 5 7Z" fill="#167eaf"/>
+      </g>
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h16m-6.5-6.5L20 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-eye" viewBox="0 0 24 24">
+        <path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+        <circle cx="12" cy="12" r="3.15" fill="none" stroke="currentColor" stroke-width="1.9"/>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24">
+        <rect x="2.3" y="4.6" width="19.4" height="14.8" rx="3.2" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="m3.5 6.5 7.2 5.4a2.2 2.2 0 0 0 2.6 0l7.2-5.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header sticky top-0 h-16 bg-white border-b border-slate-200 shadow-sm">
+    <div class="shell header-inner">
+      <button type="button" id="brandLogoBtn" aria-label="Europe Job home">
+        <span class="brand-emblem bg-blue-900 rounded-xl">
+          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="European Union flag">
+            <defs>
+              <path id="euStar" d="M0-2.55 .6-.82 2.43-.79.97.32 1.5 2.06 0 1.02-1.5 2.06-.97.32-2.43-.79-.6-.82Z"/>
+            </defs>
+            <g fill="#ffda36">
+              <use href="#euStar" x="20" y="7.5"/>
+              <use href="#euStar" x="26.25" y="9.17"/>
+              <use href="#euStar" x="30.83" y="13.75"/>
+              <use href="#euStar" x="32.5" y="20"/>
+              <use href="#euStar" x="30.83" y="26.25"/>
+              <use href="#euStar" x="26.25" y="30.83"/>
+              <use href="#euStar" x="20" y="32.5"/>
+              <use href="#euStar" x="13.75" y="30.83"/>
+              <use href="#euStar" x="9.17" y="26.25"/>
+              <use href="#euStar" x="7.5" y="20"/>
+              <use href="#euStar" x="9.17" y="13.75"/>
+              <use href="#euStar" x="13.75" y="9.17"/>
+            </g>
+          </svg>
+        </span>
+        <span class="brand-text">Europe <span>Job</span></span>
+      </button>
+      <button type="button" id="contactSupportBtn" aria-haspopup="dialog" aria-controls="supportModal">
+        <span class="support-label text-[10px] font-bold text-blue-600">Contact Support</span>
+        <span class="support-envelope">
+          <svg aria-hidden="true"><use href="#icon-mail"/></svg>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main class="portal-main shell flex-1">
+    <section id="heroSection" aria-labelledby="heroTitle">
+      <div class="hero-panel relative mx-auto max-w-2xl rounded-2xl bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-center">
+        <svg class="hero-art" viewBox="0 0 672 156" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="skylineLight" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#c5dcff" stop-opacity=".58"/>
+              <stop offset="1" stop-color="#8dbbff" stop-opacity=".37"/>
+            </linearGradient>
+            <path id="heroSpark" d="M0-4.5 1.2-1.2 4.5 0 1.2 1.2 0 4.5-1.2 1.2-4.5 0-1.2-1.2Z"/>
+          </defs>
+          <g opacity=".13" stroke="#bdd9ff" stroke-width="1">
+            <path d="M-33 35C67 20 73-7 101-48M-41 74C73 54 111 19 137-23"/>
+            <path d="M686 69C623 41 596-23 595-45M704 109C628 77 589 29 571-29"/>
+            <path d="M-25 142Q112 76 199 156M698 131Q601 65 481 169"/>
+          </g>
+          <g fill="#ffdc76">
+            <use href="#heroSpark" x="104" y="32" opacity=".86"/>
+            <use href="#heroSpark" x="135" y="65" opacity=".65" transform="translate(34 16) scale(.75)"/>
+            <use href="#heroSpark" x="641" y="19" opacity=".8"/>
+            <use href="#heroSpark" x="531" y="77" opacity=".6"/>
+            <circle cx="29" cy="52" r="1.8" opacity=".7"/>
+            <circle cx="127" cy="15" r="1.5" opacity=".75"/>
+            <circle cx="556" cy="15" r="1.7" opacity=".8"/>
+            <circle cx="650" cy="74" r="1.3" opacity=".85"/>
+          </g>
+          <g fill="#d5e8ff" opacity=".6">
+            <circle cx="22" cy="22" r="1.5"/>
+            <circle cx="85" cy="65" r="1.6"/>
+            <circle cx="146" cy="23" r="1"/>
+            <circle cx="620" cy="18" r="1.2"/>
+            <circle cx="585" cy="66" r="1.3"/>
+          </g>
+          <g stroke="#dbeafe" opacity=".63" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="3 5">
+            <path d="M510 69c20 9 52-4 48-19-3-11-17-2-9 5 8 8 22-1 34-14"/>
+          </g>
+          <g transform="translate(588 32) rotate(-34)" fill="#ffde78">
+            <path d="M-12-2.3h5l-4-10h3.8l9 10h9q5 0 5 2.3t-5 2.3h-9l-9 10h-3.8l4-10h-5l-3.5 3h-2l2-5.3-2-5.3h2Z"/>
+          </g>
+          <path d="M0 113h11v-9h9v12h8v-8h15v13h29v-4h15v7h12v-16h7v7h9v12h15v-4h9v11h12v-5h13v12h18v-5h14v9h40v11H0Z" fill="#86b4fb" opacity=".17"/>
+          <path d="M672 102h-14v-6h-8v20h-15v-4h-11v13h-19v-7h-17v9h-20v-6h-14v12h-19v-8h-11v10h-14v6h-22v-4h-18v10h-29v9h231Z" fill="#a1bdff" opacity=".16"/>
+          <g transform="translate(57 26)">
+            <path d="M0 0v13" stroke="#a9caff" opacity=".7" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M-41 130C-19 102-6 59-3 15H3C6 59 19 102 41 130H30C17 104-17 104-30 130ZM-10 93H10C4 74 1 58 0 46-1 58-4 74-10 93Z" fill="url(#skylineLight)" fill-rule="evenodd"/>
+            <path d="M-34 130C-18 96-7 77 0 22M34 130C18 96 7 77 0 22" stroke="#8eb6f4" opacity=".45" stroke-width="1.2"/>
+            <path d="M-14 95h28M-19 100h38M-9 67H9M-11 71h22M-4 14h8" stroke="#a7c8fa" opacity=".7" stroke-width="3" stroke-linecap="round"/>
+            <path d="m-18 103 10 4-16 5 8 3m34-12-10 4 16 5-8 3M-11 90l-3-8 7 3m18 5 3-8-7 3" stroke="#2b50a6" opacity=".7" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+            <path d="M-4 12h8v8h-8Z" fill="#9ec3f7" opacity=".64"/>
+          </g>
+          <g fill="#749ce1" opacity=".46">
+            <path d="M0 156v-34l9-8 9 8v34Zm17 0v-19l9-7 10 7v19Zm71 0v-20l12-8 12 8v20Zm23 0v-11h17v11Zm19 0v-17h12v17Zm15 0v-9h21v9Z"/>
+            <path d="M0 142h167v14H0Z" opacity=".35"/>
+          </g>
+          <g stroke="#b1cefa" opacity=".5" stroke-width="2" stroke-linecap="round">
+            <path d="M5 127v4m6-4v4m-6 7v4m6-4v4m84-1v5m8-5v5m33-1v4"/>
+          </g>
+          <g transform="translate(546 154)" opacity=".37" stroke="#afceff">
+            <circle r="35" stroke-width="2"/>
+            <circle r="30" stroke-width="1"/>
+            <g stroke-width=".9">
+              <path d="M-35 0h70M0-35v70M-25-25l50 50M25-25l-50 50M-32-13l64 26M-13-32l26 64M13-32l-26 64M32-13l-64 26"/>
+            </g>
+            <circle r="4" fill="#accaff"/>
+            <path d="M-18 19 0 0l18 19" stroke-width="3"/>
+            <g fill="#b6d1ff">
+              <circle cx="0" cy="-35" r="2.6"/>
+              <circle cx="25" cy="-25" r="2.6"/>
+              <circle cx="-25" cy="-25" r="2.6"/>
+              <circle cx="32" cy="-13" r="2.6"/>
+              <circle cx="-32" cy="-13" r="2.6"/>
+            </g>
+          </g>
+          <g transform="translate(615 32)">
+            <path d="M0 0v9" stroke="#b6d0ff" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+            <path d="m-12 43 5-16h1L0 7l6 20h1l5 16Z" fill="#a8c5ff" opacity=".54"/>
+            <path d="M-10 41h20v83h-20Z" fill="url(#skylineLight)"/>
+            <path d="M-13 42h26v7h-26Zm0 30h26v4h-26ZM-8 27H8v3H-8Z" fill="#91b7ff" opacity=".68"/>
+            <path d="M-12 48h24v24h-24Z" fill="#8da9e9" opacity=".58"/>
+            <circle cy="60" r="9.3" fill="#354c9d" stroke="#c2d8ff" stroke-width="1.5"/>
+            <path d="M0 53v7l5 3" stroke="#dceaff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M-6 80v35m6-35v35m6-35v35" stroke="#3b56a1" opacity=".6" stroke-width="2.5"/>
+            <path d="M-12 93h24m-24 15h24" stroke="#8ab1f5" opacity=".8" stroke-width="2.7"/>
+          </g>
+          <g fill="#88abef" opacity=".45">
+            <path d="M580 156v-31h6v-10l5-6 5 6v10h6v31Zm47 0v-42h7v-8l4-13 4 13v8h8v-8l6-15 6 15v8h10v42Z"/>
+            <path d="M562 156v-15h13v-9h20v24Z"/>
+          </g>
+          <path d="M586 132v13m6-19v19m41-24v23m7-23v23m8-23v23m8-23v23m8-23v23" stroke="#364e9b" stroke-width="3" opacity=".55"/>
+          <path d="M0 151q90-7 179 1t183 0q103-12 181-3t129-1v8H0Z" fill="#779fe8" opacity=".25"/>
+        </svg>
+        <div class="opportunity-badge">
+          <span class="flag">🇪🇺</span>
+          <span>Golden Opportunity to Work Legally in Europe</span>
+        </div>
+        <h1 id="heroTitle">Find Your Dream Job <span class="hero-ending">in <em>Europe</em></span></h1>
+      </div>
+
+      <div id="countrySelector" class="country-selector relative mx-auto max-w-md">
+        <button type="button" id="countryDropdownBtn" class="border-2 border-blue-600 bg-white" aria-haspopup="listbox" aria-controls="countryMenu" aria-expanded="false">
+          <span id="countryButtonIcon">
+            <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9">
+              <circle cx="12" cy="12" r="9.5"/>
+              <ellipse cx="12" cy="12" rx="4.2" ry="9.5"/>
+              <path d="M2.5 12h19M4.6 6.2q7.4 3.6 14.8 0M4.6 17.8q7.4-3.6 14.8 0" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span id="countryButtonLabel">Select Country to Apply</span>
+          <svg class="dropdown-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 9 7 7 7-7"/>
+          </svg>
+        </button>
+        <div id="countryMenu" class="country-list" role="listbox" aria-label="European countries" hidden></div>
+      </div>
+    </section>
+
+    <section id="homeView" aria-labelledby="jobsHeading">
+      <h2 id="jobsHeading" class="sr-only">153 available jobs</h2>
+      <div id="jobsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <section id="jobDetailsView" aria-labelledby="detailJobTitle" hidden>
+      <button type="button" id="backToJobsBtn">
+        <svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+        Back to All Jobs
+      </button>
+      <div class="detail-banner">
+        <div class="detail-badges">
+          <span id="detailCountry" class="detail-pill"></span>
+          <span class="detail-pill visa">✓ Free Sponsorship Visa</span>
+        </div>
+        <h1 id="detailJobTitle"></h1>
+        <p class="detail-subtitle">Direct Company Recruitment • No Experience Required</p>
+      </div>
+      <div class="detail-summaries">
+        <div class="summary-box">
+          <div class="summary-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
+          <div>
+            <h3>Total Vacancies</h3>
+            <p class="summary-value"><span id="detailVacancies"></span> <small>Positions</small></p>
+          </div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-icon salary-icon"><i class="fa-solid fa-wallet" aria-hidden="true"></i></div>
+          <div>
+            <h3>Monthly Basic Salary</h3>
+            <p class="summary-value salary-value"><span id="detailSalary"></span> <small>/ Month</small></p>
+          </div>
+        </div>
+      </div>
+      <div class="detail-info">
+        <h2><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>Job Description &amp; Benefits (A to Z)</h2>
+        <ul class="detail-list">
+          <li><span class="detail-check" aria-hidden="true">✓</span><div><strong>Job Title &amp; Category:</strong> <span id="detailTitleCategory"></span></div></li>
+          <li><span class="detail-check" aria-hidden="true">✓</span><div><strong>Job Description:</strong> <span id="detailDescription"></span></div></li>
+          <li><span class="detail-check" aria-hidden="true">✓</span><div><strong>Duty Hours:</strong> 8 hours daily, 5 days/week + overtime.</div></li>
+          <li><span class="detail-check" aria-hidden="true">✓</span><div><strong>Accommodation &amp; Food:</strong> Free accommodation and meals provided by the company.</div></li>
+          <li><span class="detail-check" aria-hidden="true">✓</span><div><strong>Visa &amp; Air Ticket:</strong> 100% free sponsorship work permit visa &amp; air ticket.</div></li>
+          <li><span class="detail-check" aria-hidden="true">✓</span><div><strong>Requirements:</strong> No prior experience or language proficiency required.</div></li>
+          <li><span class="detail-check" aria-hidden="true">✓</span><div><strong>Contract Duration:</strong> 2 Years, Renewable.</div></li>
+        </ul>
+        <button type="button" id="detailApplyAction" class="primary-action large-action" aria-haspopup="dialog">Apply for Free Now</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer bg-slate-900 text-amber-300">
+    <p>Go to Europe for free, do not pay a single penny to any broker, apply now and build your future</p>
+  </footer>
+
+  <dialog id="countrySelectModal" class="portal-modal" aria-labelledby="countryModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="countryModalTitle" class="modal-title">Select Country to Apply</h2>
+          <p id="countryModalJob" class="modal-subtitle"></p>
+        </div>
+        <button type="button" class="close-modal" data-close aria-label="Close country selection" autofocus>
+          <svg aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <div id="applyCountryList" class="country-list"></div>
+    </div>
+  </dialog>
+
+  <dialog id="applyModal" class="portal-modal" aria-labelledby="applyJobTitle" aria-describedby="applySubtitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <p class="modal-eyebrow">Job Application</p>
+          <h2 class="modal-title" id="applyJobTitle"></h2>
+          <p class="modal-subtitle" id="applySubtitle"></p>
+        </div>
+        <button type="button" class="close-modal" data-close aria-label="Close application form" autofocus>
+          <svg aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <div class="modal-scroll">
+        <form id="applyForm" class="portal-form" method="dialog" autocomplete="off" novalidate>
+          <p class="privacy-note"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>Local demo — use sample details only. Personal information is not sent or saved.</span></p>
+          <div class="form-field">
+            <label for="fullName" class="field-label">Full Name (As per Passport) <span class="required">*</span></label>
+            <input type="text" id="fullName" class="field-input" placeholder="Enter your full name" maxlength="100" autocomplete="off" required>
+          </div>
+          <div class="form-field">
+            <label for="applicantCountry" class="field-label">What is Your Country <span class="required">*</span></label>
+            <input type="text" id="applicantCountry" class="field-input" placeholder="Enter your home country" maxlength="70" autocomplete="off" required>
+          </div>
+          <div class="form-pair">
+            <div class="form-field">
+              <label for="age" class="field-label">Age <span class="required">*</span></label>
+              <input type="number" id="age" class="field-input" min="18" max="65" step="1" inputmode="numeric" placeholder="18–65" required>
+            </div>
+            <div class="form-field">
+              <label for="gender" class="field-label">Gender <span class="required">*</span></label>
+              <select id="gender" class="field-input" required>
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="whatsappNumber" class="field-label">Enter WhatsApp Number <span class="required">*</span></label>
+            <input type="tel" id="whatsappNumber" class="field-input" placeholder="Include country code" maxlength="30" pattern=".*[0-9].*" title="Enter a WhatsApp number" inputmode="tel" autocomplete="off" required>
+          </div>
+          <div class="form-field">
+            <label for="passportNumber" class="field-label">Enter Your Passport Number <span class="required">*</span></label>
+            <input type="text" id="passportNumber" class="field-input" placeholder="Use a sample passport number" maxlength="32" autocomplete="off" spellcheck="false" required>
+          </div>
+          <div class="experience-section">
+            <div class="experience-row">
+              <p class="experience-question" id="experienceQuestion">Do you have any experience?</p>
+              <div class="experience-options" role="group" aria-labelledby="experienceQuestion">
+                <button type="button" id="experienceYesBtn" class="experience-choice" aria-pressed="false" aria-controls="experienceFields">Yes</button>
+                <button type="button" id="experienceNoBtn" class="experience-choice" aria-pressed="true" aria-controls="experienceFields">No</button>
+              </div>
+            </div>
+            <div id="experienceFields" hidden>
+              <label class="sr-only" for="experienceInput">Describe your experience</label>
+              <textarea id="experienceInput" class="field-input" rows="3" maxlength="2000" placeholder="Briefly describe your work experience..." aria-describedby="experienceErrorMsg" disabled></textarea>
+              <p id="experienceErrorMsg" role="alert" hidden>Please write your experience or select 'No'.</p>
+            </div>
+          </div>
+          <button class="primary-action large-action" type="submit" id="submitApplicationBtn">
+            Submit Application
+            <svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="jobTypeModal" class="portal-modal" aria-labelledby="jobTypeModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="jobTypeModalTitle" class="modal-title">Full Job Type Details</h2>
+        <button type="button" class="close-modal" data-close aria-label="Close job type details" autofocus>
+          <svg aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <div class="modal-scroll">
+        <div class="type-intro">
+          <div id="typeJobArtwork"></div>
+          <div>
+            <span id="typeCountry" class="type-country"></span>
+            <h3 id="typeJobTitle"></h3>
+          </div>
+        </div>
+        <div class="type-category">
+          <h3>Job Type &amp; Category</h3>
+          <p id="typeCategoryText"></p>
+        </div>
+        <p id="typeDescription"></p>
+        <div id="typeBenefits"></div>
+        <button type="button" id="typeApplyAction" class="primary-action large-action">Apply for This Job</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="supportModal" class="portal-modal" aria-labelledby="supportModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="supportModalTitle" class="modal-title">Contact Support</h2>
+          <p class="modal-subtitle">How can we help you?</p>
+        </div>
+        <button type="button" class="close-modal" data-close aria-label="Close support" autofocus>
+          <svg aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <div class="modal-scroll">
+        <a href="mailto:support@europejobbd.com" class="support-email">
+          <svg aria-hidden="true"><use href="#icon-mail"/></svg>
+          <span>support@europejobbd.com</span>
+        </a>
+        <div class="broker-notice">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          <p><strong>Never pay a broker.</strong> Job applications are free. Do not send money or personal documents to anyone promising a job.</p>
+        </div>
+        <form id="supportForm" class="portal-form" method="dialog" autocomplete="off" novalidate>
+          <div class="form-field">
+            <label for="supportName" class="field-label">Name <span class="required">*</span></label>
+            <input id="supportName" class="field-input" type="text" placeholder="Enter your name" maxlength="100" required>
+          </div>
+          <div class="form-field">
+            <label for="supportContact" class="field-label">WhatsApp/Email <span class="required">*</span></label>
+            <input id="supportContact" class="field-input" type="text" placeholder="WhatsApp number or email address" maxlength="140" required>
+          </div>
+          <div class="form-field">
+            <label for="supportMessage" class="field-label">Question/Message <span class="required">*</span></label>
+            <textarea id="supportMessage" class="field-input" rows="4" maxlength="2000" placeholder="Write your question here..." required></textarea>
+          </div>
+          <p class="privacy-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>This is a local form preview. Messages are not transmitted.</span></p>
+          <button type="submit" class="primary-action large-action">
+            Send Message
+            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="bg-emerald-600" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <span class="toast-check" aria-hidden="true">✓</span>
+    <div class="toast-copy">
+      <strong id="toastTitle" hidden></strong>
+      <p id="toastMessage"></p>
+    </div>
+    <button type="button" id="dismissToast" aria-label="Dismiss notification">
+      <svg aria-hidden="true"><use href="#icon-close"/></svg>
+    </button>
+  </div>
+
+  <script>
+    'use strict';
+
+    const byId = id => document.getElementById(id);
+    const arrowIcon = '<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>';
+    const eyeIcon = '<svg class="ui-icon" aria-hidden="true"><use href="#icon-eye"></use></svg>';
+    const benefitMarkup = `
+      <div class="benefit-tags">
+        <span class="benefit-tag experience-tag"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>No Experience Required</span></span>
+        <span class="benefit-tag visa-tag"><i class="fa-solid fa-passport" aria-hidden="true"></i><span>Free Sponsorship Visa</span></span>
+      </div>`;
+
+    const schengenCountries = [
+      ['🇦🇹', 'Austria'], ['🇧🇪', 'Belgium'], ['🇧🇬', 'Bulgaria'],
+      ['🇭🇷', 'Croatia'], ['🇨🇿', 'Czech Republic'], ['🇩🇰', 'Denmark'],
+      ['🇪🇪', 'Estonia'], ['🇫🇮', 'Finland'], ['🇫🇷', 'France'],
+      ['🇩🇪', 'Germany'], ['🇬🇷', 'Greece'], ['🇭🇺', 'Hungary'],
+      ['🇮🇸', 'Iceland'], ['🇮🇹', 'Italy'], ['🇱🇻', 'Latvia'],
+      ['🇱🇮', 'Liechtenstein'], ['🇱🇹', 'Lithuania'], ['🇱🇺', 'Luxembourg'],
+      ['🇲🇹', 'Malta'], ['🇳🇱', 'Netherlands'], ['🇳🇴', 'Norway'],
+      ['🇵🇱', 'Poland'], ['🇵🇹', 'Portugal'], ['🇷🇴', 'Romania'],
+      ['🇸🇰', 'Slovakia'], ['🇸🇮', 'Slovenia'], ['🇪🇸', 'Spain'],
+      ['🇸🇪', 'Sweden'], ['🇨🇭', 'Switzerland']
+    ].map(([flag, name]) => ({ flag, name, group: 'Schengen' }));
+
+    const nonSchengenCountries = [
+      ['🇦🇱', 'Albania'], ['🇦🇩', 'Andorra'], ['🇧🇾', 'Belarus'],
+      ['🇧🇦', 'Bosnia and Herzegovina'], ['🇨🇾', 'Cyprus'], ['🇮🇪', 'Ireland'],
+      ['🇽🇰', 'Kosovo'], ['🇲🇩', 'Moldova'], ['🇲🇨', 'Monaco'],
+      ['🇲🇪', 'Montenegro'], ['🇲🇰', 'North Macedonia'], ['🇷🇺', 'Russia'],
+      ['🇸🇲', 'San Marino'], ['🇷🇸', 'Serbia'], ['🇹🇷', 'Turkey'],
+      ['🇺🇦', 'Ukraine'], ['🇬🇧', 'United Kingdom'], ['🇻🇦', 'Vatican City']
+    ].map(([flag, name]) => ({ flag, name, group: 'Non-Schengen' }));
+
+    const allCountries = [...schengenCountries, ...nonSchengenCountries];
+    const countryByName = new Map(allCountries.map(country => [country.name, country]));
+
+    const jobCategories = {
+      agriculture: {
+        label: 'Agriculture / Horticulture / Farming',
+        description: 'Assist with daily farm, nursery and greenhouse operations. Duties may include planting, caring for crops or animals, harvesting, sorting produce and maintaining clean work areas under a supervisor’s guidance.'
+      },
+      hospitality: {
+        label: 'Hospitality / Hotel / Catering',
+        description: 'Support the daily operation of a hotel, restaurant or catering team. Tasks may include preparing rooms or food, serving guests, organizing supplies and maintaining high standards of cleanliness and hygiene.'
+      },
+      warehouse: {
+        label: 'Warehouse / Logistics / Packaging',
+        description: 'Help receive, organize, pick, pack and dispatch goods. Follow order lists, check product quality, apply labels, arrange stock and keep the warehouse or packing area clean and organized.'
+      },
+      industry: {
+        label: 'General & Industrial Sector',
+        description: 'Assist the team with everyday operational and production tasks. Responsibilities may include handling materials, preparing work areas, supporting assembly or maintenance, checking finished work and following workplace safety procedures.'
+      }
+    };
+
+    const jobCatalog = [];
+
+    function addJobs(category, artwork, titles) {
+      titles.split('|').forEach(title => {
+        const index = jobCatalog.length;
+        jobCatalog.push({
+          id: index + 1,
+          title,
+          category,
+          artwork,
+          vacancies: 25 + ((index * 17) % 45),
+          salary: 1650 + ((index * 31) % 497)
+        });
+      });
+    }
+
+    // Agriculture, horticulture and farming — 36 roles.
+    addJobs('agriculture', 'tractor', 'Farm Worker|Crop Farm Helper|Field Assistant|Harvest Worker|Farm Equipment Helper|Irrigation Assistant');
+    addJobs('agriculture', 'fruit', 'Fruit Picker|Apple Picker|Strawberry Picker|Grape Picker|Blueberry Picker|Citrus Fruit Picker');
+    addJobs('agriculture', 'carrot', 'Vegetable Picker|Tomato Picker|Potato Harvester|Mushroom Picker|Cucumber Picker|Onion Harvester');
+    addJobs('agriculture', 'plant', 'Greenhouse Worker|Plant Nursery Worker|Flower Picker|Garden Assistant|Landscape Helper|Horticulture Worker');
+    addJobs('agriculture', 'barn', 'Dairy Farm Worker|Poultry Farm Worker|Livestock Assistant|Cattle Farm Helper|Egg Collector|Animal Care Assistant');
+    addJobs('agriculture', 'wheat', 'Vineyard Worker|Orchard Worker|Wheat Farm Worker|Olive Picker|Seed Sorting Worker|Grain Farm Helper');
+
+    // Hospitality, hotels and catering — 36 roles.
+    addJobs('hospitality', 'bed', 'Hotel Housekeeper|Room Attendant|Hotel Porter|Hotel Reception Helper|Resort Attendant|Hotel Lobby Assistant');
+    addJobs('hospitality', 'chef', 'Kitchen Helper|Assistant Cook|Food Prep Assistant|Hotel Kitchen Porter|Catering Assistant|Pizza Kitchen Helper');
+    addJobs('hospitality', 'cloche', 'Restaurant Waiter|Restaurant Helper|Buffet Attendant|Banquet Server|Room Service Assistant|Dining Hall Attendant');
+    addJobs('hospitality', 'coffee', 'Café Assistant|Coffee Shop Helper|Barista Assistant|Juice Bar Attendant|Breakfast Attendant|Counter Service Worker');
+    addJobs('hospitality', 'bread', 'Bakery Assistant|Bread Maker Helper|Pastry Assistant|Cake Shop Helper|Dessert Counter Staff|Sandwich Maker');
+    addJobs('hospitality', 'clean', 'Dishwasher|Hotel Cleaner|Laundry Attendant|Hotel Linen Assistant|Kitchen Cleaner|Resort Cleaner');
+
+    // Warehouse, logistics and packaging — 36 roles.
+    addJobs('warehouse', 'warehouse', 'Warehouse Worker|Warehouse Assistant|Order Picker|Stockroom Worker|Inventory Assistant|Warehouse Sorter');
+    addJobs('warehouse', 'box', 'Packing Helper|Parcel Packer|Order Packer|Gift Packing Worker|Product Packer|Shipping Assistant');
+    addJobs('warehouse', 'fruit', 'Fruit Packing Worker|Vegetable Packer|Chocolate Packer|Bakery Packer|Food Packing Worker|Tea Packing Worker');
+    addJobs('warehouse', 'truck', 'Delivery Helper|Logistics Assistant|Courier Assistant|Dispatch Worker|Cargo Loader|Van Loading Helper');
+    addJobs('warehouse', 'clipboard', 'Parcel Sorter|Barcode Scanner|Package Labeler|Mail Sorting Worker|Stock Checker|Returns Assistant');
+    addJobs('warehouse', 'boxes', 'Bottle Packing Worker|Clothing Packer|Cosmetics Packer|Furniture Packer|Electronics Packer|Toy Packing Worker');
+
+    // General and industrial — 45 roles.
+    addJobs('industry', 'factory', 'Factory Worker|Production Helper|Assembly Line Worker|Machine Assistant|Plastic Factory Worker|Recycling Plant Worker');
+    addJobs('industry', 'helmet', 'Construction Helper|Site Assistant|Masonry Helper|Road Worker|Concrete Worker|Tile Fitting Helper');
+    addJobs('industry', 'tools', 'Maintenance Helper|Electrician’s Helper|Plumbing Assistant|Carpenter’s Helper|Workshop Assistant|Metalwork Helper');
+    addJobs('industry', 'shirt', 'Garment Worker|Sewing Assistant|Textile Mill Worker|Fabric Cutter|Clothing Sorter|Ironing Assistant');
+    addJobs('industry', 'basket', 'Supermarket Helper|Shelf Stocker|Grocery Store Clerk|Store Assistant|Shopping Cart Attendant|Retail Assistant');
+    addJobs('industry', 'car', 'Car Wash Worker|Auto Workshop Helper|Tire Shop Assistant|Vehicle Cleaner|Parking Attendant|Car Parts Assembler');
+    addJobs('industry', 'fish', 'Fish Processing Worker|Seafood Factory Worker');
+    addJobs('industry', 'factory', 'Dairy Plant Assistant|Cheese Factory Worker|Chocolate Factory Helper|Food Production Worker');
+    addJobs('industry', 'clean', 'Office Cleaner|Hospital Cleaner|Airport Cleaner');
+
+    const storageKey = 'europeJobApplied';
+    const salaryFormatter = new Intl.NumberFormat('en-US');
+    const countryMenu = byId('countryMenu');
+    const countryButton = byId('countryDropdownBtn');
+    const countrySelector = byId('countrySelector');
+    const jobsGrid = byId('jobsGrid');
+    const homeView = byId('homeView');
+    const heroSection = byId('heroSection');
+    const detailsView = byId('jobDetailsView');
+    const countrySelectModal = byId('countrySelectModal');
+    const applyModal = byId('applyModal');
+    const jobTypeModal = byId('jobTypeModal');
+    const supportModal = byId('supportModal');
+    const applyForm = byId('applyForm');
+    const supportForm = byId('supportForm');
+    const experienceInput = byId('experienceInput');
+
+    let selectedCountry = null;
+    let isAllCountriesMode = false;
+    let shuffledJobs = [];
+    let activeDetailId = null;
+    let activeTypeId = null;
+    let pendingJobId = null;
+    let activeApplication = null;
+    let activeModal = null;
+    let hasExperience = false;
+    let savedHomeScroll = 0;
+    let toastTimer = null;
+    let typeaheadTimer = null;
+    let typeaheadText = '';
+
+    function loadAppliedJobs() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        if (!Array.isArray(stored)) return new Set();
+        return new Set(stored.map(Number).filter(id => Number.isInteger(id) && id >= 1 && id <= jobCatalog.length));
+      } catch (error) {
+        return new Set();
+      }
+    }
+
+    const appliedJobs = loadAppliedJobs();
+
+    function saveAppliedJobs() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify([...appliedJobs]));
+      } catch (error) {
+        // Applications remain marked for this session when browser storage is unavailable.
+      }
+    }
+
+    function shuffleJobs(includeCountry = false) {
+      const list = jobCatalog.slice();
+
+      for (let i = list.length - 1; i > 0; i--) {
+        const randomIndex = Math.floor(Math.random() * (i + 1));
+        [list[i], list[randomIndex]] = [list[randomIndex], list[i]];
+      }
+
+      return list.map((job, index) => ({
+        ...job,
+        position: index + 1,
+        randomCountry: includeCountry
+          ? allCountries[Math.floor(Math.random() * allCountries.length)]
+          : null
+      }));
+    }
+
+    function getJob(id) {
+      return shuffledJobs.find(job => job.id === Number(id));
+    }
+
+    function getJobCountry(job) {
+      return job.randomCountry || selectedCountry;
+    }
+
+    function countryText(country) {
+      return country ? `${country.flag} ${country.name}` : '🇪🇺 Europe';
+    }
+
+    function salaryText(job) {
+      return `€${salaryFormatter.format(job.salary)}`;
+    }
+
+    function jobArtwork(job) {
+      return `<span class="job-art art-${job.artwork}" aria-hidden="true">
+        <svg viewBox="0 0 48 48" focusable="false"><use href="#artwork-${job.artwork}"></use></svg>
+      </span>`;
+    }
+
+    function countryOptionHTML(country, dropdown) {
+      const isAll = country.name === 'all';
+      const label = isAll ? 'All Countries (Schengen &amp; Non-Schengen)' : country.name;
+      const tagStyle = isAll ? 'all' : country.group === 'Schengen' ? 'schengen' : 'non-schengen';
+      const optionAccessibility = dropdown ? 'role="option" aria-selected="false" tabindex="-1"' : '';
+      return `<button type="button" class="country-option${isAll ? ' all-option' : ''}" data-country="${country.name}" ${optionAccessibility}>
+        <span class="flag" aria-hidden="true">${country.flag}</span>
+        <span class="country-option-name">${label}</span>
+        <span class="country-tag ${tagStyle}">${isAll ? 'All' : country.group}</span>
+      </button>`;
+    }
+
+    function createCountryList(dropdown) {
+      const allOption = dropdown
+        ? countryOptionHTML({ name: 'all', flag: '🇪🇺', group: 'All' }, true)
+        : '';
+
+      const groups = [
+        { heading: 'Schengen Countries', countries: schengenCountries },
+        { heading: 'Non-Schengen European Countries', countries: nonSchengenCountries }
+      ];
+
+      return allOption + groups.map(group => `
+        <div role="group" aria-label="${group.heading}">
+          <h3 class="country-group-heading">${group.heading}</h3>
+          ${group.countries.map(country => countryOptionHTML(country, dropdown)).join('')}
+        </div>`).join('');
+    }
+
+    countryMenu.innerHTML = createCountryList(true);
+    byId('applyCountryList').innerHTML = createCountryList(false);
+
+    const dropdownOptions = Array.from(countryMenu.querySelectorAll('[data-country]'));
+    dropdownOptions[0].tabIndex = 0;
+
+    function setCountryMenuOpen(open) {
+      countryButton.setAttribute('aria-expanded', String(open));
+      countryMenu.hidden = !open;
+
+      if (open) {
+        const current = countryMenu.querySelector('[aria-selected="true"]');
+        if (current) {
+          const currentTop = current.getBoundingClientRect().top - countryMenu.getBoundingClientRect().top;
+          countryMenu.scrollTop += currentTop - 48;
+        } else {
+          countryMenu.scrollTop = 0;
+        }
+      } else {
+        typeaheadText = '';
+        clearTimeout(typeaheadTimer);
+      }
+    }
+
+    function chooseCountry(name) {
+      if (name !== 'all' && !countryByName.has(name)) return;
+
+      isAllCountriesMode = name === 'all';
+      selectedCountry = isAllCountriesMode ? null : countryByName.get(name);
+
+      byId('countryButtonIcon').innerHTML =
+        `<span class="flag" aria-hidden="true">${isAllCountriesMode ? '🇪🇺' : selectedCountry.flag}</span>`;
+      byId('countryButtonLabel').textContent = isAllCountriesMode ? 'All Countries' : selectedCountry.name;
+
+      dropdownOptions.forEach(option => {
+        const selected = option.dataset.country === name;
+        option.setAttribute('aria-selected', String(selected));
+        option.tabIndex = selected ? 0 : -1;
+      });
+
+      setCountryMenuOpen(false);
+      shuffledJobs = shuffleJobs(isAllCountriesMode);
+      renderJobs();
+
+      if (activeDetailId !== null) {
+        savedHomeScroll = 0;
+        renderJobDetails();
+      }
+    }
+
+    countryButton.addEventListener('click', () => {
+      setCountryMenuOpen(countryMenu.hidden);
+    });
+
+    countryMenu.addEventListener('click', event => {
+      const option = event.target.closest('[data-country]');
+      if (!option) return;
+      chooseCountry(option.dataset.country);
+      countryButton.focus({ preventScroll: true });
+    });
+
+    document.addEventListener('click', event => {
+      if (!countryMenu.hidden && !countrySelector.contains(event.target)) {
+        setCountryMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('focusin', event => {
+      if (!countryMenu.hidden && !countrySelector.contains(event.target)) {
+        setCountryMenuOpen(false);
+      }
+    });
+
+    countrySelector.addEventListener('keydown', event => {
+      const key = event.key;
+      if (key === 'Escape' && !countryMenu.hidden) {
+        event.preventDefault();
+        setCountryMenuOpen(false);
+        countryButton.focus({ preventScroll: true });
+        return;
+      }
+
+      const navigation = ['ArrowDown', 'ArrowUp', 'Home', 'End'];
+      if (navigation.includes(key)) {
+        event.preventDefault();
+        const wasClosed = countryMenu.hidden;
+        if (wasClosed) setCountryMenuOpen(true);
+
+        let index = dropdownOptions.indexOf(document.activeElement);
+        const chosenIndex = dropdownOptions.findIndex(option => option.getAttribute('aria-selected') === 'true');
+
+        if (key === 'Home') index = 0;
+        else if (key === 'End') index = dropdownOptions.length - 1;
+        else if (index === -1 || wasClosed) {
+          index = chosenIndex >= 0 ? chosenIndex : key === 'ArrowUp' ? dropdownOptions.length - 1 : 0;
+        } else {
+          index = (index + (key === 'ArrowDown' ? 1 : -1) + dropdownOptions.length) % dropdownOptions.length;
+        }
+
+        dropdownOptions[index].focus({ preventScroll: true });
+        dropdownOptions[index].scrollIntoView({ block: 'nearest' });
+        return;
+      }
+
+      if (!countryMenu.hidden && /^[a-z]$/i.test(key) && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault();
+        typeaheadText += key.toLowerCase();
+        clearTimeout(typeaheadTimer);
+        typeaheadTimer = setTimeout(() => { typeaheadText = ''; }, 650);
+        const match = dropdownOptions.find(option => option.dataset.country.toLowerCase().startsWith(typeaheadText));
+        if (match) {
+          match.focus({ preventScroll: true });
+          match.scrollIntoView({ block: 'nearest' });
+        }
+      }
+    });
+
+    function renderJobs() {
+      const focusedCard = document.activeElement.closest('.job-card');
+      const focusedId = focusedCard ? focusedCard.dataset.jobId : null;
+      const focusedAction = focusedCard ? document.activeElement.dataset.action : null;
+
+      jobsGrid.innerHTML = shuffledJobs.map(job => {
+        const applied = appliedJobs.has(job.id);
+        const country = getJobCountry(job);
+        const activeCountryLabel = country
+          ? `<div class="job-country"><span class="flag" aria-hidden="true">${country.flag}</span><span>${country.name}</span></div>`
+          : '';
+
+        return `
+          <article class="job-card bg-white rounded-2xl border border-slate-200" data-job-id="${job.id}" aria-labelledby="jobTitle${job.id}">
+            <div class="job-heading">
+              <span class="order-badge" aria-label="Job number ${job.position}">#${job.position}</span>
+              ${jobArtwork(job)}
+              <div class="job-copy">
+                <h3 id="jobTitle${job.id}">
+                  <button type="button" class="job-title-btn" data-action="details">${job.title}</button>
+                </h3>
+                ${activeCountryLabel}
+              </div>
+            </div>
+            <div class="pay-and-apply">
+              <p class="job-salary"><strong>${salaryText(job)}</strong> <span>/ Month</span></p>
+              <button type="button" data-action="apply" class="primary-action apply-now-btn${applied ? ' applied bg-emerald-600' : ' bg-blue-600'}" aria-haspopup="dialog" ${applied ? 'disabled' : ''}>
+                ${applied ? 'Applied ✓' : `Apply Now ${arrowIcon}`}
+              </button>
+            </div>
+            ${benefitMarkup}
+            <button type="button" data-action="type" class="job-type-btn bg-indigo-50" aria-haspopup="dialog" aria-controls="jobTypeModal">
+              ${eyeIcon} View Full Job Type
+            </button>
+          </article>`;
+      }).join('');
+
+      if (focusedId && focusedAction && !activeModal) {
+        const target = jobsGrid.querySelector(`[data-job-id="${focusedId}"] [data-action="${focusedAction}"]`);
+        if (target && !target.disabled) target.focus({ preventScroll: true });
+      }
+    }
+
+    function updateApplyButton(button, jobId, label) {
+      const applied = appliedJobs.has(jobId);
+      button.disabled = applied;
+      button.classList.toggle('applied', applied);
+      button.classList.toggle('bg-emerald-600', applied);
+      button.innerHTML = applied
+        ? '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> You Have Already Applied'
+        : `${label} ${arrowIcon}`;
+    }
+
+    function renderJobDetails() {
+      const job = getJob(activeDetailId);
+      if (!job) return;
+
+      const category = jobCategories[job.category];
+      byId('detailCountry').textContent = countryText(getJobCountry(job));
+      byId('detailJobTitle').textContent = `${job.position}. ${job.title}`;
+      byId('detailVacancies').textContent = job.vacancies;
+      byId('detailSalary').textContent = salaryText(job);
+      byId('detailTitleCategory').textContent = `${job.title} — ${category.label}`;
+      byId('detailDescription').textContent = category.description;
+      updateApplyButton(byId('detailApplyAction'), job.id, 'Apply for Free Now');
+    }
+
+    function showJobDetails(jobId) {
+      if (!getJob(jobId)) return;
+      setCountryMenuOpen(false);
+      savedHomeScroll = window.scrollY;
+      activeDetailId = Number(jobId);
+
+      renderJobDetails();
+      homeView.hidden = true;
+      heroSection.hidden = true;
+      detailsView.hidden = false;
+
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      byId('backToJobsBtn').focus({ preventScroll: true });
+    }
+
+    function showHome(scrollToTop) {
+      const previousDetailId = activeDetailId;
+      activeDetailId = null;
+      detailsView.hidden = true;
+      homeView.hidden = false;
+      heroSection.hidden = false;
+      setCountryMenuOpen(false);
+
+      if (scrollToTop) {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      } else {
+        window.scrollTo({ top: savedHomeScroll, behavior: 'auto' });
+        const lastTitle = jobsGrid.querySelector(`[data-job-id="${previousDetailId}"] [data-action="details"]`);
+        if (lastTitle) lastTitle.focus({ preventScroll: true });
+      }
+    }
+
+    byId('brandLogoBtn').addEventListener('click', () => showHome(true));
+    byId('backToJobsBtn').addEventListener('click', () => showHome(false));
+    byId('detailApplyAction').addEventListener('click', () => {
+      if (activeDetailId !== null) requestApplication(activeDetailId);
+    });
+
+    jobsGrid.addEventListener('click', event => {
+      const card = event.target.closest('.job-card');
+      if (!card) return;
+
+      const jobId = Number(card.dataset.jobId);
+      const button = event.target.closest('button');
+      const action = button ? button.dataset.action : 'details';
+
+      if (action === 'apply') {
+        if (!appliedJobs.has(jobId)) requestApplication(jobId);
+      } else if (action === 'type') {
+        showJobType(jobId);
+      } else {
+        showJobDetails(jobId);
+      }
+    });
+
+    function openModal(dialog) {
+      setCountryMenuOpen(false);
+
+      if (activeModal && activeModal !== dialog) {
+        closeModal(activeModal);
+      }
+
+      activeModal = dialog;
+      document.documentElement.classList.add('modal-open');
+      if (!dialog.open) dialog.showModal();
+
+      const scrollArea = dialog.querySelector('.modal-scroll, .country-list');
+      if (scrollArea) scrollArea.scrollTop = 0;
+
+      const closeButton = dialog.querySelector('[data-close]');
+      if (closeButton) closeButton.focus({ preventScroll: true });
+    }
+
+    function closeModal(dialog = activeModal) {
+      if (!dialog) return;
+      if (dialog.open) dialog.close();
+
+      if (dialog === applyModal) {
+        applyForm.reset();
+        setExperience(false);
+        activeApplication = null;
+      }
+      if (dialog === countrySelectModal) pendingJobId = null;
+      if (dialog === jobTypeModal) activeTypeId = null;
+      if (dialog === supportModal) supportForm.reset();
+
+      if (activeModal === dialog) {
+        activeModal = null;
+        document.documentElement.classList.remove('modal-open');
+      }
+    }
+
+    document.querySelectorAll('dialog.portal-modal').forEach(dialog => {
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog || event.target.closest('[data-close]')) {
+          closeModal(dialog);
+        }
+      });
+
+      dialog.addEventListener('cancel', event => {
+        event.preventDefault();
+        closeModal(dialog);
+      });
+    });
+
+    function showJobType(jobId) {
+      const job = getJob(jobId);
+      if (!job) return;
+
+      activeTypeId = job.id;
+      const category = jobCategories[job.category];
+
+      byId('typeCountry').textContent = countryText(getJobCountry(job));
+      byId('typeJobTitle').textContent = `${job.position}. ${job.title}`;
+      byId('typeJobArtwork').innerHTML = jobArtwork(job);
+      byId('typeCategoryText').textContent = category.label;
+      byId('typeDescription').textContent = category.description;
+      byId('typeBenefits').innerHTML = benefitMarkup;
+
+      updateApplyButton(byId('typeApplyAction'), job.id, 'Apply for This Job');
+      openModal(jobTypeModal);
+    }
+
+    byId('typeApplyAction').addEventListener('click', () => {
+      const jobId = activeTypeId;
+      if (jobId === null || appliedJobs.has(jobId)) return;
+      closeModal(jobTypeModal);
+      requestApplication(jobId);
+    });
+
+    function requestApplication(jobId) {
+      const job = getJob(jobId);
+      if (!job || appliedJobs.has(job.id)) return;
+
+      const country = getJobCountry(job);
+
+      if (!selectedCountry && !job.randomCountry) {
+        pendingJobId = job.id;
+        byId('countryModalJob').textContent = job.title;
+        openModal(countrySelectModal);
+        return;
+      }
+
+      openApplicationForm(job, country);
+    }
+
+    byId('applyCountryList').addEventListener('click', event => {
+      const option = event.target.closest('[data-country]');
+      if (!option || pendingJobId === null) return;
+
+      const jobId = pendingJobId;
+      const countryName = option.dataset.country;
+
+      chooseCountry(countryName);
+      closeModal(countrySelectModal);
+
+      const pendingJob = getJob(jobId);
+      if (pendingJob && selectedCountry) {
+        openApplicationForm(pendingJob, selectedCountry);
+      }
+    });
+
+    function openApplicationForm(job, country) {
+      if (!job || !country || appliedJobs.has(job.id)) return;
+
+      applyForm.reset();
+      setExperience(false);
+      activeApplication = { jobId: job.id, country };
+
+      byId('applyJobTitle').textContent = job.title;
+      byId('applySubtitle').textContent = `${countryText(country)} • Free Sponsorship Visa`;
+      openModal(applyModal);
+    }
+
+    function clearExperienceError() {
+      byId('experienceErrorMsg').hidden = true;
+      experienceInput.removeAttribute('aria-invalid');
+    }
+
+    function setExperience(value, focus = false) {
+      hasExperience = value;
+      byId('experienceYesBtn').setAttribute('aria-pressed', String(value));
+      byId('experienceNoBtn').setAttribute('aria-pressed', String(!value));
+      byId('experienceFields').hidden = !value;
+      experienceInput.disabled = !value;
+      experienceInput.required = value;
+
+      if (!value) experienceInput.value = '';
+      clearExperienceError();
+
+      if (value && focus) {
+        experienceInput.focus();
+      }
+    }
+
+    byId('experienceYesBtn').addEventListener('click', () => setExperience(true, true));
+    byId('experienceNoBtn').addEventListener('click', () => setExperience(false));
+    experienceInput.addEventListener('input', () => {
+      if (experienceInput.value.trim()) clearExperienceError();
+    });
+
+    function validateForm(form) {
+      form.querySelectorAll('input[type="text"], input[type="tel"], textarea').forEach(field => {
+        if (!field.disabled) field.value = field.value.trim();
+      });
+      return form.reportValidity();
+    }
+
+    applyForm.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!activeApplication) return;
+
+      if (hasExperience && !experienceInput.value.trim()) {
+        byId('experienceErrorMsg').hidden = false;
+        experienceInput.setAttribute('aria-invalid', 'true');
+        experienceInput.focus();
+        experienceInput.scrollIntoView({ block: 'nearest' });
+        return;
+      }
+
+      clearExperienceError();
+      if (!validateForm(applyForm)) return;
+
+      const job = getJob(activeApplication.jobId);
+      if (!job || appliedJobs.has(job.id)) return;
+
+      const applicantName = byId('fullName').value.trim();
+      const whatsapp = byId('whatsappNumber').value.trim();
+      const country = activeApplication.country;
+
+      // Only the stable numeric job ID is persisted.
+      appliedJobs.add(job.id);
+      saveAppliedJobs();
+
+      renderJobs();
+      if (activeDetailId !== null) renderJobDetails();
+
+      closeModal(applyModal);
+      showToast(
+        `${applicantName} • ${whatsapp}\n${job.title} — ${country.flag} ${country.name}`,
+        'Application successful!'
+      );
+    });
+
+    byId('contactSupportBtn').addEventListener('click', () => {
+      supportForm.reset();
+      openModal(supportModal);
+    });
+
+    supportForm.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!validateForm(supportForm)) return;
+
+      supportForm.reset();
+      closeModal(supportModal);
+      showToast('Your message has been sent to the support team!');
+    });
+
+    function hideToast() {
+      clearTimeout(toastTimer);
+      byId('toast').hidden = true;
+      byId('toastTitle').textContent = '';
+      byId('toastMessage').textContent = '';
+    }
+
+    function showToast(message, title = '') {
+      clearTimeout(toastTimer);
+      const toast = byId('toast');
+      const toastTitle = byId('toastTitle');
+
+      toastTitle.textContent = title;
+      toastTitle.hidden = !title;
+      byId('toastMessage').textContent = message;
+      toast.hidden = false;
+
+      toastTimer = setTimeout(hideToast, 3500);
+    }
+
+    byId('dismissToast').addEventListener('click', hideToast);
+
+    window.addEventListener('storage', event => {
+      if (event.key !== storageKey && event.key !== null) return;
+      const updated = loadAppliedJobs();
+      appliedJobs.clear();
+      updated.forEach(id => appliedJobs.add(id));
+
+      renderJobs();
+      if (activeDetailId !== null) renderJobDetails();
+      if (activeTypeId !== null) {
+        updateApplyButton(byId('typeApplyAction'), activeTypeId, 'Apply for This Job');
+      }
+      if (activeApplication && appliedJobs.has(activeApplication.jobId)) {
+        closeModal(applyModal);
+      }
+    });
+
+    window.addEventListener('pagehide', () => {
+      applyForm.reset();
+      supportForm.reset();
+      hideToast();
+    });
+
+    shuffledJobs = shuffleJobs(false);
+    renderJobs();
+  </script>
+</body>
+</html>
